@@ -3,7 +3,7 @@
 
 MachineGuard ML is a full-stack predictive maintenance platform that uses machine learning to estimate machine failure risk, identify anomalies, and explain the operating factors influencing predictions.
 
-**Live Demo:** https://machine-guard-ml.vercel.app/  
+**Live Demo:** https://machine-guard-ml.vercel.app
 **Backend API:** https://machineguard-ml-api.onrender.com  
 **GitHub:** https://github.com/posinasettymanjusha/Machineguard-ML
 
