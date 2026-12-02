@@ -660,6 +660,7 @@ function PredictionsPage({
         section="Predictions"
         title="Failure risk prediction"
         description="Enter machine operating conditions to generate a failure-risk assessment."
+        badgeText="Live API · Random Forest"
       />
 
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-violet-400/20 bg-violet-500/5 p-5">
