@@ -222,3 +222,12 @@ Computer Science Undergraduate | Software Engineering & AI/ML
 ---
 
 *MachineGuard ML is an educational and portfolio project exploring machine learning applications in predictive maintenance.*
+## Application Screenshots
+
+![MachineGuard ML Screenshot 1](Screenshot%202026-12-02%20110023.png)
+
+![MachineGuard ML Screenshot 2](Screenshot%202026-12-02%20110034.png)
+
+![MachineGuard ML Screenshot 3](Screenshot%202026-12-02%20110042.png)
+
+![MachineGuard ML Screenshot 4](Screenshot%202026-12-02%20110054.png)
