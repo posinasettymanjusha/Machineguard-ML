@@ -265,11 +265,11 @@ function MachinesPage() {
   return (
     <div className="space-y-9">
       <PageHeading
-        section="Machines"
-        title="Machine monitoring"
-        description="Live equipment inventory and machine health from the PostgreSQL database."
-        badgeText="Live database inventory"
-      />
+  section="Predictions"
+  title="Failure risk prediction"
+  description="Enter machine operating conditions to generate a failure-risk assessment."
+  badgeText="Live API · Random Forest"
+/>
 
       {error && (
         <div className="flex flex-col gap-3 rounded-xl border border-rose-500/30 bg-rose-500/5 p-5 sm:flex-row sm:items-center sm:justify-between">
@@ -982,11 +982,11 @@ function ExplainableAIPage({
   return (
     <div className="space-y-9">
       <PageHeading
-        section="Explainable AI"
-        title="Model explainability"
-        description="Understand which machine operating features influence the Random Forest failure classifier."
-      />
-
+  section="Explainable AI"
+  title="Model explainability"
+  description="Understand which machine operating features influence the Random Forest failure classifier."
+  badgeText="Live API · SHAP"
+/>
       <section className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-violet-400/20 bg-violet-500/5 p-5">
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-violet-500/10 text-violet-300">
