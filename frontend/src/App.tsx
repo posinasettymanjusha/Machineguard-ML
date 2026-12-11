@@ -1693,38 +1693,97 @@ function OverviewPage({
 }
 
 /* -------------------- Main application -------------------- */
-
 function App() {
   const [activePage, setActivePage] = useState("Overview");
   const [apiHealth, setApiHealth] = useState<HealthResponse | null>(null);
   const [latestExplanation, setLatestExplanation] =
     useState<ExplanationResponse | null>(null);
 
+  const [apiConnectionStatus, setApiConnectionStatus] = useState<
+    "connecting" | "connected"
+  >("connecting");
+
   useEffect(() => {
     let isMounted = true;
+    let retryTimer: number | undefined;
+    let requestTimeout: number | undefined;
+    let isChecking = false;
+    let nextDelay = 5000;
 
     const checkHealth = async () => {
+      if (!isMounted || isChecking) return;
+
+      isChecking = true;
+
       try {
-        const health = await getHealth();
-        if (isMounted) setApiHealth(health);
+        const health = await Promise.race([
+          getHealth(),
+          new Promise<never>((_, reject) => {
+            requestTimeout = window.setTimeout(
+              () => reject(new Error("API health check timed out")),
+              12000
+            );
+          }),
+        ]);
+
+        if (!isMounted) return;
+
+        const modelsReady =
+          health.status === "healthy" &&
+          health.models.random_forest === true &&
+          health.models.isolation_forest === true;
+
+        setApiHealth(health);
+
+        if (modelsReady) {
+          setApiConnectionStatus("connected");
+          nextDelay = 30000;
+        } else {
+          setApiConnectionStatus("connecting");
+          nextDelay = 5000;
+        }
       } catch {
-        if (isMounted) setApiHealth(null);
+        if (isMounted) {
+          setApiHealth(null);
+          setApiConnectionStatus("connecting");
+        }
+
+        nextDelay = 5000;
+      } finally {
+        if (requestTimeout !== undefined) {
+          window.clearTimeout(requestTimeout);
+          requestTimeout = undefined;
+        }
+
+        isChecking = false;
+
+        if (isMounted) {
+          retryTimer = window.setTimeout(checkHealth, nextDelay);
+        }
       }
     };
 
     checkHealth();
-    const interval = window.setInterval(checkHealth, 15000);
 
     return () => {
       isMounted = false;
-      window.clearInterval(interval);
+
+      if (retryTimer !== undefined) {
+        window.clearTimeout(retryTimer);
+      }
+
+      if (requestTimeout !== undefined) {
+        window.clearTimeout(requestTimeout);
+      }
     };
   }, []);
 
   const apiHealthy =
+    apiConnectionStatus === "connected" &&
     apiHealth?.status === "healthy" &&
     apiHealth.models.random_forest === true &&
     apiHealth.models.isolation_forest === true;
+  
 
   return (
     <div className="min-h-screen bg-[#0a101d] text-slate-100">
@@ -1752,7 +1811,7 @@ function App() {
             }`}>
               <span className={`h-2 w-2 rounded-full ${apiHealthy ? "bg-emerald-400" : "bg-amber-400"}`} />
               <span className={`text-xs ${apiHealthy ? "text-emerald-300" : "text-amber-300"}`}>
-                {apiHealthy ? "API connected" : "API disconnected"}
+                {apiHealthy ? "API connected" : "Connecting to API..."}
               </span>
             </div>
             <div className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-slate-800 text-xs font-semibold text-slate-300">
